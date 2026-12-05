@@ -1,0 +1,13 @@
+{
+  "name": "association-chains",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check public/game.js && node --check public/connection.js && node --check scripts/build.mjs && node --check server.test.mjs && node --check connection.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
