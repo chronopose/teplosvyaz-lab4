@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161321">
+  <title>Теплосвязь — игра в ассоциации</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        Теплосвязь
+      </a>
+      <span class="mode-status" id="mode-status" role="status">Подключение…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> Словесная игра</p>
+        <h1 id="title">Ассоциативные<br><em>цепочки</em></h1>
+        <p class="intro-copy">Соедините два слова тремя ассоциациями. Введите слово и нажмите Enter, чтобы сразу проверить связь.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit"><i></i><i></i><i></i></div>
+        <div class="orbit orbit-outer"></div>
+        <div class="sphere"></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="board panel" aria-labelledby="board-title">
+        <div class="board-head">
+          <div>
+            <p class="eyebrow" id="round-label">Раунд</p>
+            <h2 id="board-title">Соберите цепочку</h2>
+          </div>
+          <button type="button" class="button button-outline" id="new-round"><span aria-hidden="true">↻</span> Новый раунд</button>
+        </div>
+
+        <form id="chain-form">
+          <div class="chain">
+            <div class="endpoint endpoint-start">
+              <span class="field-label">Старт</span>
+              <strong id="start">—</strong>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <label class="slot"><span class="field-label">Шаг 1</span>
+              <input name="middle" type="text" maxlength="32" placeholder="Слово" autocomplete="off" disabled>
+            </label>
+            <span class="arrow" aria-hidden="true">→</span>
+            <label class="slot"><span class="field-label">Шаг 2</span>
+              <input name="middle" type="text" maxlength="32" placeholder="Слово" autocomplete="off" disabled>
+            </label>
+            <span class="arrow" aria-hidden="true">→</span>
+            <label class="slot"><span class="field-label">Шаг 3</span>
+              <input name="middle" type="text" maxlength="32" placeholder="Слово" autocomplete="off" disabled>
+            </label>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="endpoint endpoint-finish">
+              <span class="field-label">Финиш</span>
+              <strong id="finish">—</strong>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="button button-primary" id="check" disabled>Проверить слово <span aria-hidden="true">↗</span></button>
+            <button type="button" class="button button-outline" id="hint" disabled>Подсказка</button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <section id="result" class="result" aria-labelledby="result-title" hidden>
+          <h3 id="result-title"></h3>
+          <p id="result-summary"></p>
+          <ol id="links"></ol>
+        </section>
+      </section>
+
+      <aside class="sidebar" aria-label="Правила и настройки">
+        <section class="panel side-panel" aria-labelledby="scale-title">
+          <h2 id="scale-title">Температура связи</h2>
+          <div class="scale" aria-hidden="true"><i id="scale-marker"></i></div>
+          <div class="scale-labels" aria-hidden="true"><span>0 · Холодно</span><span>100 · Горячо</span></div>
+          <p>Цепочка принята, если <strong>каждый</strong> переход набрал <strong id="threshold">60</strong> баллов или больше.</p>
+        </section>
+        <section class="panel side-panel" aria-labelledby="mode-title">
+          <h2 id="mode-title">Режим игры</h2>
+          <fieldset id="mode-picker">
+            <legend class="sr-only">Способ генерации и оценки цепочек</legend>
+            <label><input type="radio" name="mode" value="llm"><span>LLM</span></label>
+            <label><input type="radio" name="mode" value="demo"><span>Демо</span></label>
+            <label><input type="radio" name="mode" value="vectors"><span>RusVectōrēs</span></label>
+          </fieldset>
+          <p id="mode-description"></p>
+        </section>
+        <section class="panel side-panel" aria-labelledby="server-title">
+          <h2 id="server-title">Сервер игры</h2>
+          <form id="server-form">
+            <label for="server-address">Адрес сервера</label>
+            <input id="server-address" type="text" inputmode="url" autocomplete="off"
+              placeholder="http://localhost:3210" required>
+            <button type="submit" class="button button-outline" id="connect-server">Подключить</button>
+            <p id="connection-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
