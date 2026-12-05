@@ -26,4 +26,3 @@ jobs:
             --max-time 5 http://127.0.0.1:3210/api/status || { docker logs "$container"; exit 1; }
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$image"
-

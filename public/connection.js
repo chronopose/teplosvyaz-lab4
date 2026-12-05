@@ -1,4 +1,5 @@
 export const serverAddressKey = 'association-chains.server-origin';
+export const defaultServerOrigin = 'http://127.0.0.1:3210';
 
 export function parseServerAddress(value) {
   const address = value.trim();

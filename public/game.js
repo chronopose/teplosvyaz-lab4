@@ -1,4 +1,4 @@
-import { parseServerAddress, serverAddressKey } from './connection.js';
+import { defaultServerOrigin, parseServerAddress, serverAddressKey } from './connection.js';
 
 const $ = (selector) => document.querySelector(selector);
 const form = $('#chain-form');
@@ -47,7 +47,7 @@ const modes = {
 };
 
 async function api(path, body) {
-  const options = body === undefined ? undefined : {
+  const options = path === 'status' ? { signal: AbortSignal.timeout(15000) } : {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -56,7 +56,7 @@ async function api(path, body) {
   try {
     response = await fetch(serverOrigin + '/api/' + path, options);
   } catch {
-    throw new Error('Нет связи с сервером игры. Проверьте, запущен ли он.');
+    throw new Error('Нет связи с сервером игры. Проверьте, запущен ли он и разрешён ли доступ к локальной сети для сайта.');
   }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
@@ -260,13 +260,14 @@ async function connect(address, remember = false) {
     serverOrigin = previousOrigin;
     connectionFeedback.textContent = feedback.textContent || 'Сервер недоступен.';
     announce();
-    return;
+    return false;
   }
   if (connectionFeedback.textContent === 'Проверяем подключение…') {
     connectionFeedback.textContent = 'Подключено к ' + serverOrigin;
   }
   showMode();
   await startRound({ focus: false, switching: true });
+  return true;
 }
 
 serverForm.addEventListener('submit', (event) => {
@@ -281,10 +282,14 @@ try {
 } catch {
   // The address can still be entered for the current page.
 }
-if (savedAddress || !document.body.hasAttribute('data-static-site')) {
-  connect(savedAddress || location.origin);
-} else {
-  addressInput.value = 'http://localhost:3210';
-  $('#mode-status').textContent = 'Сервер не подключён';
-  connectionFeedback.textContent = 'Укажите адрес запущенного сервера игры.';
+async function initialize() {
+  const defaultAddress = document.body.hasAttribute('data-static-site')
+    ? defaultServerOrigin
+    : location.origin;
+  addressInput.value = savedAddress || defaultAddress;
+  if (savedAddress && savedAddress !== defaultAddress && await connect(savedAddress)) return;
+  addressInput.value = defaultAddress;
+  if (!await connect(defaultAddress)) $('#mode-status').textContent = 'Сервер не подключён';
 }
+
+initialize();
